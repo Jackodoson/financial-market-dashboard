@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="金融市场晨间看板，聚合 A 股指数、长沙银行贵金属、理财、资管、信托与晨间资讯。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="金融市场晨间看板">
+  <meta property="og:description" content="手机可直接打开的晨间金融看板，查看 A 股、长沙银行产品和每日资讯。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>金融市场晨间看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="background-orb orb-a"></div>
+    <div class="background-orb orb-b"></div>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Daily 08:00 Briefing</p>
+        <h1 id="dashboard-title">金融市场晨间看板</h1>
+        <p id="dashboard-subtitle" class="hero-subtitle"></p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <span class="meta-label">目标更新时间</span>
+          <strong id="target-time"></strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">最近更新</span>
+          <strong id="last-updated"></strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">数据状态</span>
+          <strong id="data-status"></strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Overview</p>
+            <h2>看板摘要</h2>
+          </div>
+          <span id="demo-chip" class="chip"></span>
+        </div>
+        <div id="summary-grid" class="summary-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Section 01</p>
+            <h2>A 股指数</h2>
+          </div>
+        </div>
+        <div id="indices-grid" class="card-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Section 02</p>
+            <h2>长沙银行贵金属</h2>
+          </div>
+        </div>
+        <div id="gold-grid" class="card-grid"></div>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Section 03</p>
+            <h2>长沙银行产品清单</h2>
+          </div>
+        </div>
+        <div id="products-grid" class="product-grid"></div>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Section 04</p>
+            <h2>其他资讯</h2>
+          </div>
+        </div>
+        <div id="news-list" class="news-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/market-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
