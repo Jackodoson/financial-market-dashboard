@@ -144,7 +144,26 @@ function renderProducts() {
                         <h3 class="product-item-title">${product.name}</h3>
                         <p class="product-item-meta">代码：${product.code}</p>
                         <p class="product-item-meta">发行机构：${product.issuer}</p>
-                        <p class="product-item-meta">类型：${product.type} · 风险：${product.risk}</p>
+                        <p class="product-item-meta">类型：${product.type}</p>
+                        <div class="product-stat-grid">
+                          <div class="product-stat">
+                            <span class="product-stat-label">预估收益</span>
+                            <strong class="product-stat-value">${product.expectedYield}</strong>
+                          </div>
+                          <div class="product-stat">
+                            <span class="product-stat-label">期限</span>
+                            <strong class="product-stat-value">${product.term}</strong>
+                          </div>
+                          <div class="product-stat">
+                            <span class="product-stat-label">风险</span>
+                            <strong class="product-stat-value">${product.risk}</strong>
+                          </div>
+                          <div class="product-stat">
+                            <span class="product-stat-label">收益口径</span>
+                            <strong class="product-stat-value">${product.yieldBasis}</strong>
+                          </div>
+                        </div>
+                        <p class="product-item-note">${product.note}</p>
                       </article>
                     `
                   )

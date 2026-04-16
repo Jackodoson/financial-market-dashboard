@@ -1,57 +1,45 @@
-# 金融市场晨间看板
+﻿# 金融市场晨间看板
 
-这是一个无需后端的本地静态看板，页面直接读取 [data/market-data.js](E:\codex_program\02_A_day\data\market-data.js) 里的数据。
+这是一个基于 Next.js 的静态导出看板，适合发布到 GitHub Pages，供桌面端和手机端直接访问。
 
-## 当前结构
+## 本地启动
 
-- [index.html](E:\codex_program\02_A_day\index.html)：页面骨架
-- [styles.css](E:\codex_program\02_A_day\styles.css)：视觉样式
-- [app.js](E:\codex_program\02_A_day\app.js)：前端渲染逻辑
-- [data/market-data.js](E:\codex_program\02_A_day\data\market-data.js)：看板数据
+```powershell
+npm install
+npm run dev
+```
 
-## 本地使用
+打开 [http://127.0.0.1:3000](http://127.0.0.1:3000) 查看本地效果。
 
-直接打开 [index.html](E:\codex_program\02_A_day\index.html) 即可查看页面，不需要本地服务。
+## 手动抓取数据
+
+```powershell
+npm run fetch:dashboard
+```
+
+脚本会抓取可用的真实数据，并写入：
+
+- `.cache/dashboard-cache.json`
+- `public/dashboard-data.json`
+
+抓取失败时会保留最近一次成功缓存，不会让整个页面空掉。
 
 ## GitHub Pages 发布
 
-当前目录已经补好 GitHub Pages 的工作流文件：
+仓库中已经包含 GitHub Pages 工作流 [.github/workflows/deploy-pages.yml](E:\codex_program\02_A_day\.github\workflows\deploy-pages.yml)。
 
-- [.github/workflows/deploy-pages.yml](E:\codex_program\02_A_day\.github\workflows\deploy-pages.yml)
+推送到 `main` 后会自动：
 
-发布步骤：
+1. 安装依赖
+2. 执行 `npm run build`
+3. 在构建前抓取最新数据
+4. 导出静态站点到 `out/`
+5. 发布到 GitHub Pages
 
-1. 把当前目录推送到 GitHub 仓库的 `main` 分支。
-2. 打开仓库 `Settings > Pages`。
-3. 在 `Build and deployment` 里把 `Source` 设为 `GitHub Actions`。
-4. 等待 `Actions` 里的 `Deploy GitHub Pages` 跑完。
-5. 打开生成的网址并发给别人手机查看。
+## 当前接入情况
 
-项目站点地址通常是：
-
-- `https://你的用户名.github.io/仓库名/`
-
-如果你创建的是用户主页仓库 `用户名.github.io`，地址则是：
-
-- `https://你的用户名.github.io/`
-
-页面本身已经做了手机端适配，部署后可直接分享链接。
-
-## 更新方式
-
-后续只需要更新 [data/market-data.js](E:\codex_program\02_A_day\data\market-data.js) 里的这些字段：
-
-- `meta.lastUpdated`
-- `meta.statusText`
-- `meta.isDemo`
-- `marketIndices`
-- `preciousMetals`
-- `productCatalogs`
-- `otherNews`
-
-## 数据口径建议
-
-- A 股指数：每日 08:00 展示上一交易日收盘值、涨跌额、涨跌幅。
-- 长沙银行积存金、金条：优先使用长沙银行官方渠道晨间报价或最近公开公示。
-- 长沙银行理财、资管、信托：优先展示公开披露的具体产品名称、产品代码、发行机构、风险等级。
-- 其他资讯：保留 2 到 5 条晨间提示，避免堆砌长文。
+- A 股指数：真实抓取，优先探测官方页，失败时回退到公开行情接口
+- 长沙银行理财：真实抓取 [https://www.cscb.cn/site/col87/index.html](https://www.cscb.cn/site/col87/index.html)
+- 长沙银行积存金：官方规则 / 费率 fallback
+- 长沙银行金条：官方公开贵金属资料 fallback
+- 长沙银行资管、信托、其他资讯：结构化 fallback + 可抓取部分公告

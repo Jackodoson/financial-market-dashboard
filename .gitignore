@@ -1,0 +1,10 @@
+﻿.next/
+.cache/
+node_modules/
+*.log
+.next-dev.log
+dist/
+coverage/
+out/
+public/dashboard-data.json
+next-env.d.ts

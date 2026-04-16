@@ -384,6 +384,39 @@ body {
   font-size: 0.92rem;
 }
 
+.product-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.product-stat {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.85);
+  border: 1px solid rgba(72, 52, 36, 0.08);
+}
+
+.product-stat-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+.product-stat-value {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.product-item-note {
+  margin: 2px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
 .empty-state {
   padding: 16px;
   border-radius: 16px;
